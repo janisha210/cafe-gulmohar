@@ -1,0 +1,10 @@
+{
+  "name": "cafe-gulmohar",
+  "version": "1.0.0",
+  "description": "A 3D café website whose owner screen reacts to every order, booking and question",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test"
+  }
+}

@@ -1,0 +1,15 @@
+// Runs the page's own chat logic without a browser: a few stand-in elements are enough.
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+function cafe(){const el=()=>new Proxy(function(){},{get:(t,k)=>k in t?t[k]:k===Symbol.toPrimitive?()=>'':k==='style'?{}:k==='classList'?{toggle(){},add(){},remove(){}}:k==='dataset'?{}:k==='play'?()=>Promise.resolve():k==='querySelectorAll'?()=>[]:typeof k==='string'&&/^(text|inner|value|hidden|id)/.test(k)?'':el(),set:(t,k,v)=>(t[k]=v,true),apply:()=>el()});const made={},w={};const document={getElementById:i=>made[i]??=el(),querySelectorAll:()=>[],activeElement:null,body:el()};
+ const c=vm.createContext({document,window:w,matchMedia:()=>({matches:true}),IntersectionObserver:class{observe(){}},setTimeout,console,requestAnimationFrame(){},scrollTo(){},Promise});c.window=c;vm.runInContext(fs.readFileSync(path.join(__dirname,'../app.js'),'utf8'),c);return c.__t}
+const said=c=>c.S.chat.at(-1)[1];
+test('books a table and answers the diet question in one go',()=>{const c=cafe();c.send('Table for 4 at 8, one of us is vegan');assert.equal(c.S.bk.at(-1).s,4);assert.equal(c.S.bk.at(-1).t,1200);assert.match(said(c),/Kokum cooler/)});
+test('understands Hinglish',()=>{const c=cafe();c.send('Aaj 8 baje 2 logon ki table chahiye');assert.equal(c.S.bk.at(-1).s,2);assert.equal(c.S.bk.at(-1).t,1200);assert.match(said(c),/Ho gaya/)});
+test('asks for what is missing, then finishes the booking',()=>{const c=cafe();c.send('I want to book a table');assert.match(said(c),/How many/);c.send('3');assert.match(said(c),/What time/);c.send('7');assert.equal(c.S.bk.at(-1).s,3);assert.equal(c.S.bk.at(-1).t,1140)});
+test('offers another hour when every table is taken',()=>{const c=cafe(),n=c.S.bk.length;assert.equal(c.S.tb[21],8);c.send('table for 2 at 9 pm');assert.match(said(c),/full at 9 pm/);assert.match(said(c),/8 pm or 10 pm/);assert.equal(c.S.bk.length,n)});
+test('takes an order with amounts',()=>{const c=cafe();c.send('2 cold coffee and a bun maska please');assert.deepEqual({...c.S.ord.at(-1).it},{1:2,4:1})});
+test('a question about a dish is not an order',()=>{for(const q of['is there a croissant?','do you have cookies?','how much is the filter coffee?']){const c=cafe(),n=c.S.ord.length;c.send(q);assert.equal(c.S.ord.length,n,q)}});
+test('never answers an allergy question itself',()=>{const c=cafe();c.send('I have a nut allergy, is the poha safe?');assert.equal(c.S.q.length,1);assert.match(said(c),/owner/)});
+test('passes on what it does not know',()=>{const c=cafe();c.send('Can I bring my own birthday cake?');assert.equal(c.S.q.length,1)});
+test('big groups go to the owner',()=>{const c=cafe(),n=c.S.bk.length;c.send('table for 20 at 7 pm');assert.equal(c.S.bk.length,n);assert.equal(c.S.q.length,1)});
+test('cancelling frees the table',()=>{const c=cafe();const b=c.S.tb[20];c.send('table for 4 at 8');assert.equal(c.S.tb[20],b+1);c.send('cancel my booking');assert.equal(c.S.tb[20],b)});

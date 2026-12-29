@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Café Gulmohar</title>
+<meta name="description" content="A made-up café that shows how a small business could answer messages, take orders and check bills by itself.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Yatra+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero" id="top">
+<video id="film" muted loop playsinline autoplay aria-label="Coffee pouring into a cup while croissants, buns and cookies turn in the air"></video>
+<h1><span>Café</span> Gulmohar</h1>
+<div class="hi"><div><span id="st"></span><p>Coffee poured all day. Everything else baked before you wake up.</p></div><nav><button class="big" data-go="counter">See the counter</button><button data-go="both">Book a table</button><button data-go="own">Owner's screen</button></nav></div>
+</header>
+<section id="counter"><h2>Pick it up and look at it</h2><p class="ld">Drag anything to turn it around. Add what you like, then watch the order land on the owner's screen.</p><ul id="menu"></ul></section>
+<div id="tray" hidden><span id="trt"></span><button id="place">Place the order</button></div>
+<section id="both">
+<div id="cus"><h2>Ask for anything</h2><p>Book, order or ask in English or Hinglish.</p><div class="chat"><div id="log" role="log" aria-live="polite" aria-label="Chat with the café" tabindex="0"></div><div class="sug" id="sug"></div><form id="say"><input id="msg" autocomplete="off" aria-label="Your message" placeholder="Table for 4 at 8 tonight"><button>Send</button></form></div></div>
+<div id="own">
+<div class="top"><div><h2>Behind the counter</h2><p>What the owner sees. Sample day, <span id="clk"></span></p></div><button id="close">Close the café</button></div>
+<div id="sum" hidden tabindex="-1"></div>
+<div class="nums" id="nums"></div>
+<div class="blk" id="asks" hidden><h3>Needs you</h3><div id="askl"></div></div>
+<div class="blk"><h3>Kitchen tickets</h3><div id="ords"></div></div>
+<div class="blk"><h3>Tables tonight</h3><div id="hrs" role="group" aria-label="Hour"></div><div id="flo" aria-hidden="true"></div><p id="flt"></p></div>
+<div class="blk"><h3>Bookings</h3><div id="bks"></div></div>
+<div class="blk"><h3>Supplier bills</h3><p>Two sample bills came in today. One has a mistake in it.</p><div class="bills" id="bills"></div></div>
+<div class="blk" id="know" hidden><h3>Answers it learned from you</h3><div id="knowl"></div></div>
+</div>
+</section>
+<button id="bdg" hidden></button>
+<footer><div><h2>Come by</h2><p>14 Gulmohar Lane, Bandra West, Mumbai<br>Every day, 8 am to 11 pm</p></div><div><p>Café Gulmohar is made up, and so are its customers, prices and address. Built by Janisha Sonigara to show what a small business could hand over to software.</p><button id="reset">Start the day again</button></div></footer>
+<script src="app.js"></script>
+</body>
+</html>

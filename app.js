@@ -141,6 +141,6 @@ $('close').onclick=shut;$('reset').onclick=()=>{start();scrollTo({top:0,behavior
 new IntersectionObserver(e=>{seeing=e[0].isIntersecting;badge()},{rootMargin:'-45% 0px -20%'}).observe($('own'));
 
 // ---------- the hero film. Phones get their own upright cut.
-const vid=$('film'),tall=matchMedia('(max-aspect-ratio:1/1)'),cut=()=>{const k=tall.matches?'hero-tall':'hero';vid.poster=`media/${k}.jpg`;if(!calm){vid.src=`media/${k}.mp4`;vid.play().catch(()=>{})}};cut();tall.onchange=cut;
+const vid=$('film'),tall=matchMedia('(max-aspect-ratio:3/2)'),cut=()=>{const k=tall.matches?'hero-tall':'hero';vid.poster=`media/${k}.jpg`;if(!calm){vid.src=`media/${k}.mp4`;vid.play().catch(()=>{})}};cut();tall.onchange=cut;
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>$(b.dataset.go).scrollIntoView({behavior:calm?'auto':'smooth'}));
 start();window.__t={send,get S(){return S}};
